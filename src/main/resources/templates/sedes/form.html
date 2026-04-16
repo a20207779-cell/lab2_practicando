@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Sede</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h1 th:text="${sede.idsede == null ? 'Nueva Sede' : 'Editar Sede'}"></h1>
+
+<form th:action="@{/sedes/guardar}" th:object="${sede}" method="post">
+
+    <input type="hidden" th:field="*{idsede}">
+
+    <div class="mb-3">
+        <label>Nombre de la Sede</label>
+        <input type="text" class="form-control" th:field="*{nombreSede}">
+        <div class="text-danger" th:errors="*{nombreSede}"></div>
+    </div>
+
+    <div class="mb-3">
+        <label>Dirección de la Sede</label>
+        <input type="text" class="form-control" th:field="*{direccion}">
+        <div class="text-danger" th:errors="*{direccion}"></div>
+    </div>
+
+    <a th:href="@{/sedes}" class="btn btn-danger">Cancelar</a>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+
+<div class="mt-4" th:if="${listaTrabajadores != null}">
+    <h3>Lista de Trabajadores de la Sede</h3>
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>DNI</th>
+            <th>Correo</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="trabajador, stat : ${listaTrabajadores}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${trabajador.dni}"></td>
+            <td th:text="${trabajador.correo}"></td>
+            <td th:text="${trabajador.nombres}"></td>
+            <td th:text="${trabajador.apellidos}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

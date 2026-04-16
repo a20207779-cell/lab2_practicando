@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Sedes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h1>Lista de Sedes</h1>
+
+<a th:href="@{/sedes/nuevo}" class="btn btn-primary mb-3">Nueva Sede</a>
+
+<div class="alert alert-success" th:if="${msg}" th:text="${msg}"></div>
+<div class="alert alert-danger" th:if="${msgError}" th:text="${msgError}"></div>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Nombre de la Sede</th>
+        <th>Dirección de la Sede</th>
+        <th></th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="sede, stat : ${listaSedes}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${sede.nombreSede}"></td>
+        <td th:text="${sede.direccion}"></td>
+        <td>
+            <a th:href="@{/sedes/editar(id=${sede.idsede})}" class="btn btn-info btn-sm">Editar</a>
+        </td>
+        <td>
+            <a th:href="@{/sedes/borrar(id=${sede.idsede})}" class="btn btn-danger btn-sm">Borrar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
